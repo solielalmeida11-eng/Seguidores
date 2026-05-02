@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Social Boost</title>
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+h1 {
+  color: #22c55e;
+}
+.card {
+  background: #1e293b;
+  padding: 20px;
+  margin: 15px;
+  border-radius: 10px;
+}
+button {
+  background: #22c55e;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+input {
+  padding: 8px;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+</h1>seguidores 🚀</h1>
+<p>Impulsione seu perfil com seguidores reais Fazemos teste antes da compra</p>
+
+<div class="card">
+  <h3>Instagram</h3>
+  <p>1.000 seguidores - R$ 29,90</p>
+  <button onclick="comprar('Instagram 1000')">Comprar</button>
+</div>
+
+<div class="card">
+  <h3>TikTok</h3>
+  <p>1.000 seguidores - R$ 24,90</p>
+  <button onclick="comprar('TikTok 1000')">Comprar</button>
+</div>
+
+<h2>Finalizar Pedido</h2>
+
+<input type="text" id="usuario" placeholder="Seu @ usuário"><br>
+<input type="text" id="produto" placeholder="Produto" readonly><br>
+<button onclick="pagar()">Pagar via WhatsApp</button>
+
+<script>
+function comprar(produto) {
+  document.getElementById("produto").value = produto;
+}
+
+function pagar() {
+  let user = document.getElementById("usuario").value;
+  let prod = document.getElementById("produto").value;
+
+  if (!user || !prod) {
+    alert("Preencha tudo!");
+    return;
+  }
+
+  let msg = `Olá, quero comprar ${prod} para o perfil ${user}`;
+  let url = `https://wa.me/5599984257795?text=${encodeURIComponent(msg)}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
